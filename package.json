@@ -1,0 +1,20 @@
+{
+  "name": "bigbargainwins-spin",
+  "version": "1.0.0",
+  "private": true,
+  "description": "BigBargain Wins — Daily Spin & Win landing page, API and admin panel (Cloudflare Worker + D1)",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --port 8788",
+    "test": "node scripts/smoke-test.mjs",
+    "db:reset:local": "node scripts/reset-local-db.mjs",
+    "deploy": "wrangler deploy",
+    "logs": "wrangler tail"
+  },
+  "devDependencies": {
+    "wrangler": "^4.40.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

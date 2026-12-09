@@ -1,0 +1,16 @@
+# Copy this file to ".dev.vars" for local development.
+# In production these are set as encrypted Worker secrets with
+# `npx wrangler secret put NAME` — never commit real values.
+
+# First admin login. On the very first successful login the account is created
+# in the database; after that, change the password inside the admin panel.
+ADMIN_USERNAME=admin
+ADMIN_PASSWORD=change-me-please-123
+
+# Random string used to hash visitor IPs (privacy). Any long random value.
+IP_HASH_SALT=replace-with-a-long-random-string
+
+# Reward emails (https://resend.com). Locally use "mock": nothing is sent,
+# emails are only logged, and the admin shows them as sent.
+# On the live Worker: npx wrangler secret put RESEND_API_KEY  (paste the re_… key)
+RESEND_API_KEY=mock

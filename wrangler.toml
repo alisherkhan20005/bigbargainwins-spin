@@ -1,0 +1,34 @@
+# Cloudflare Worker — BigBargain Wins Daily Spin & Win
+# Docs: https://developers.cloudflare.com/workers/wrangler/configuration/
+
+name = "bigbargainwins-spin"
+main = "src/worker.js"
+compatibility_date = "2025-10-01"
+
+# Your Cloudflare account ID (dashboard → Workers & Pages → Account ID). Not needed for local `npm run dev`.
+account_id = "YOUR_CLOUDFLARE_ACCOUNT_ID"
+
+# Your role is per-Worker, so the account-wide workers.dev address and
+# wrangler-managed routes are off. The 4 domain routes were added once via the
+# Cloudflare API (zone "Workers Routes") and stay in place across deploys.
+workers_dev = false
+preview_urls = false
+
+# Spin page + admin panel files. The Worker runs first on every request so it
+# can add security headers and handle redirects, then serves these files.
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = true
+
+[vars]
+STORE_TIMEZONE = "America/Toronto"
+CANONICAL_HOST = "bigbargainwins.com"
+REDIRECT_HOSTS = "www.bigbargainwins.com,bigbargainwins.ca,www.bigbargainwins.ca"
+
+# Live D1 database (`npx wrangler d1 create bigbargainwins-spin` prints the ID). Locally, a private SQLite copy is used.
+# Tables/prizes/upgrades are applied automatically by the Worker (src/db/migrations.js).
+[[d1_databases]]
+binding = "DB"
+database_name = "bigbargainwins-spin"
+database_id = "YOUR_D1_DATABASE_ID"

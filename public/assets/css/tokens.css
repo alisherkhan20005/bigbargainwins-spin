@@ -1,0 +1,46 @@
+/* ==========================================================================
+   Shared design tokens + fonts — used by the landing page and the admin panel.
+   ========================================================================== */
+
+/* 1. Fonts ---------------------------------------------------------------- */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("../fonts/bricolage-grotesque.woff2") format("woff2-variations");
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face { font-family: "Source Sans 3"; src: url("../fonts/source-sans-3-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Source Sans 3"; src: url("../fonts/source-sans-3-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Source Sans 3"; src: url("../fonts/source-sans-3-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+/* 2. Tokens --------------------------------------------------------------- */
+:root {
+  --c-pink: #f0449a;
+  --c-rose: #e470a3;
+  --c-magenta: #cb297e;
+  --c-peach: #f4857d;
+  --c-navy: #182059;
+  --c-yellow: #f8e450;
+  --c-green: #3fd16b;
+  --c-gold: #f9d922;
+  --c-cream: #fdf2c4;
+  --c-paper: #fdf7f0;
+  --c-pink-soft: #fbd3e6;
+  --c-muted: #4a4f78;
+  --c-line: rgba(24, 32, 89, .12);
+  --c-error: #b3123f;
+
+  --f-display: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+  --f-body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --border: 3px solid var(--c-navy);
+  --shadow-hard: 7px 7px 0 var(--c-navy);
+  --shadow-hard-sm: 4px 4px 0 var(--c-navy);
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+
+  --container: 1160px;            /* max content width — header, hero, prizes, footer all align */
+  --gutter: clamp(20px, 4vw, 40px);
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+}

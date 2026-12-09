@@ -1,0 +1,91 @@
+/* ==========================================================================
+   Prize wheel + segment colour themes — shared by landing page and admin preview.
+   ========================================================================== */
+
+/* Wheel ---------------------------------------------------------------- */
+.wheel { position: relative; aspect-ratio: 1; width: 100%; }
+.wheel__svg { width: 100%; height: 100%; overflow: visible; }
+
+.wheel__label { transition: opacity .18s ease; }
+.wheel__label.is-hidden { opacity: 0; }
+.wheel__label-title { font-family: var(--f-display); font-weight: 800; font-size: 24px; letter-spacing: -.01em; }
+.wheel__label-sub { font-family: var(--f-display); font-weight: 700; font-size: 15px; }
+
+.wheel__hub {
+  position: absolute; left: 50%; top: 50%;
+  width: 22%; aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  display: grid; place-items: center;
+  background: var(--c-paper);
+  border: 4px solid var(--c-navy);
+  border-radius: 50%;
+  box-shadow: 0 0 0 5px var(--c-paper) inset;
+}
+.wheel__hub picture { width: 64%; }
+.wheel__hub img { width: 100%; height: auto; transform: translateX(-3%); }
+
+.wheel__pointer {
+  position: absolute; left: 50%; top: -5.6%;
+  width: 11%;
+  transform: translateX(-50%);
+  transform-origin: 50% 38%;
+  filter: drop-shadow(0 3px 0 rgba(24, 32, 89, .35));
+  z-index: 2;
+}
+.wheel__pointer path { fill: var(--c-pink); stroke: var(--c-navy); stroke-width: 4; stroke-linejoin: round; }
+.wheel__pointer circle { fill: var(--c-yellow); stroke: var(--c-navy); stroke-width: 4; }
+.wheel__pointer.is-ticking { animation: pointer-tick .12s ease-out; }
+@keyframes pointer-tick { 40% { transform: translateX(-50%) rotate(-14deg); } }
+
+/* Segment colour themes — shared by wheel slices and prize numbers */
+.t-pink    { --bg: var(--c-pink);    --fg: var(--c-navy);   --fg2: var(--c-navy); }
+.t-rose    { --bg: var(--c-rose);    --fg: var(--c-navy);   --fg2: var(--c-navy); }
+.t-magenta { --bg: var(--c-magenta); --fg: var(--c-paper);  --fg2: var(--c-paper); }
+.t-yellow  { --bg: var(--c-yellow);  --fg: var(--c-navy);   --fg2: var(--c-navy); }
+.t-gold    { --bg: var(--c-gold);    --fg: var(--c-navy);   --fg2: var(--c-navy); }
+.t-cream   { --bg: var(--c-cream);   --fg: var(--c-navy);   --fg2: var(--c-navy); }
+.t-navy    { --bg: var(--c-navy);    --fg: var(--c-yellow); --fg2: var(--c-yellow); }
+.t-navy-alt{ --bg: var(--c-navy);    --fg: var(--c-pink);   --fg2: var(--c-pink); }
+
+/* Sparkling lights ------------------------------------------------------- */
+.wheel__bulb-glow { opacity: 0; }
+.wheel__bulb-shine { fill: #fff; opacity: .85; }
+.wheel__bulb.is-white .wheel__bulb-core { fill: #fff3cf; }
+.wheel__bulb.is-white .wheel__bulb-glow { fill: #ffe66b; }
+.wheel__bulb.is-pink  .wheel__bulb-core { fill: #ff5fae; }
+.wheel__bulb.is-pink  .wheel__bulb-glow { fill: #ff7cc2; }
+
+/* Idle: neighbours twinkle in turn, so the rim sparkles. */
+.wheel__bulb-core, .wheel__bulb-glow {
+  animation: bulb-twinkle 1.4s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -0.7s);
+}
+@keyframes bulb-twinkle {
+  0%, 100% { opacity: .55; }
+  50%      { opacity: 1; }
+}
+.wheel__bulb-glow { animation-name: bulb-glow; }
+@keyframes bulb-glow {
+  0%, 100% { opacity: 0; }
+  50%      { opacity: .95; }
+}
+
+/* Spinning: lights chase around the rim. */
+.wheel.is-spinning .wheel__bulb-core,
+.wheel.is-spinning .wheel__bulb-glow {
+  animation-duration: .6s;
+  animation-delay: calc(var(--i) * -0.03s);
+}
+
+/* Won: everything flashes together. */
+.wheel.is-won .wheel__bulb-core,
+.wheel.is-won .wheel__bulb-glow {
+  animation-duration: .32s;
+  animation-delay: 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wheel__bulb-core, .wheel__bulb-glow { animation: none; }
+  .wheel__bulb-core { opacity: 1; }
+  .wheel__bulb-glow { opacity: .6; }
+}

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Daily Spin &amp; Win · BigBargain Binz</title>
+  <meta name="description" content="Spin the BigBargain Binz wheel once a day for discounts, gift cards and VIP perks.">
+  <meta name="theme-color" content="#f0449a">
+  <meta property="og:title" content="Daily Spin & Win · BigBargain Binz">
+  <meta property="og:description" content="One free spin every day. Win discounts, gift cards and VIP perks.">
+  <meta property="og:image" content="assets/img/icon-512.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/icon-32.png">
+  <link rel="apple-touch-icon" href="assets/img/icon-180.png">
+  <link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/source-sans-3-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/wheel.css">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <script type="module" src="assets/js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="https://bigbargainbinz.com" data-href="storeUrl" aria-label="BigBargain Binz home">
+        <picture>
+          <source srcset="assets/img/logo.webp" type="image/webp">
+          <img src="assets/img/logo.png" alt="BigBargain Binz" width="170" height="60">
+        </picture>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a class="site-nav__link" href="#prizes">Prizes</a>
+        <button class="btn btn--pink btn--sm" type="button" data-action="header-claim" data-text="headerButton">Claim prize</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <span class="hero__blob hero__blob--peach" aria-hidden="true"></span>
+      <span class="hero__blob hero__blob--rose" aria-hidden="true"></span>
+
+      <div class="container hero__grid">
+        <div class="hero__intro">
+          <p class="badge">
+            <svg class="badge__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l1.8 5.6L19.5 9l-5.7 1.6L12 16l-1.8-5.4L4.5 9l5.7-1.4zM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9zM5 15l.7 1.6L7.3 17.3l-1.6.7L5 19.6l-.7-1.6-1.6-.7 1.6-.7z"/></svg>
+            <span data-text="badge">Spin &amp; Explore</span>
+          </p>
+          <h1 class="hero__title" id="hero-title">
+            <span data-text="titleLine1">Daily</span>
+            <span class="hero__title-row">
+              <span data-text="titleLine2">Spin</span>
+              <span class="hero__title-tag" data-text="titleHighlight">&amp; Win</span>
+            </span>
+          </h1>
+          <p class="hero__subtitle" data-text="subtitle">Give the wheel a spin.</p>
+        </div>
+
+        <div class="hero__wheel">
+          <div class="wheel" id="wheel" role="img" aria-label="Prize wheel">
+            <svg class="wheel__svg" viewBox="0 0 600 600" aria-hidden="true">
+              <g class="wheel__rotor" id="wheel-rotor"></g>
+            </svg>
+            <div class="wheel__hub" aria-hidden="true">
+              <picture>
+                <source srcset="assets/img/bee.webp" type="image/webp">
+                <img src="assets/img/bee.png" alt="" width="420" height="576">
+              </picture>
+            </div>
+            <svg class="wheel__pointer" id="wheel-pointer" viewBox="0 0 60 80" aria-hidden="true">
+              <path d="M30 77C25 66 6 50 6 30a24 24 0 0 1 48 0c0 20-19 36-24 47z" />
+              <circle cx="30" cy="29" r="9" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="hero__actions">
+          <!-- Default state -->
+          <div class="play" id="play-panel">
+            <button class="btn btn--green btn--xl btn--spin" type="button" id="spin-btn">
+              <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg>
+              <span id="spin-label" data-text="spinButton">Spin the wheel</span>
+            </button>
+            <p class="status" id="status" role="status" aria-live="polite" data-text="statusReady">Ready when you are.</p>
+          </div>
+
+          <!-- Result state -->
+          <div class="result" id="result-panel" hidden>
+            <article class="result-card" aria-labelledby="result-title">
+              <button class="icon-btn result-card__close" type="button" data-action="close-result" aria-label="Close result">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+              </button>
+              <p class="result-card__label" data-text="resultLabel">Your result</p>
+              <p class="result-card__kicker" data-text="resultKicker">The bee landed on</p>
+              <h2 class="result-card__title" id="result-title" tabindex="-1"></h2>
+              <p class="result-card__desc" id="result-desc"></p>
+              <!-- Before claiming: ask for contact details -->
+              <div class="result-card__claim" id="claim-box">
+                <p class="result-card__prompt" data-text="claimPrompt">Enter your email and phone number to claim this reward.</p>
+                <button class="btn btn--pink btn--block btn--claim" type="button" data-action="open-claim" data-text="claimButton">Claim my prize</button>
+              </div>
+              <!-- After claiming: show the code -->
+              <div id="claimed-box" hidden>
+                <p class="result-card__claimed" data-text="claimedNote">Prize claimed! Show this code at checkout.</p>
+                <div class="result-card__code">
+                  <span class="result-card__code-label" data-text="codeLabel">Show this code at checkout</span>
+                  <strong class="result-card__code-value" id="result-code"></strong>
+                </div>
+                <p class="result-card__valid" id="result-valid" hidden></p>
+                <p class="result-card__emailed" id="result-emailed" data-text="emailSentNote" hidden>We've also emailed this code to you.</p>
+                <a class="btn btn--pink btn--block" href="https://www.bigbargainbinz.com" data-href="storeUrl" data-text="resultButton">Visit store</a>
+              </div>
+            </article>
+            <button class="btn btn--yellow btn--xl" type="button" id="next-spin-btn" disabled></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="prizes" id="prizes" aria-labelledby="prizes-title">
+      <div class="container">
+        <h2 class="prizes__title" id="prizes-title" data-text="prizesTitle">Explore the prizes</h2>
+        <ol class="prize-list" id="prize-list"></ol>
+        <details class="conditions">
+          <summary data-text="conditionsTitle">Prize conditions</summary>
+          <ul class="conditions__list" id="conditions-list"></ul>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p class="site-footer__note" data-text="footerNote">© BigBargain Binz</p>
+      <a class="btn btn--yellow site-footer__link" href="https://bigbargainbinz.com" data-href="storeUrl" target="_blank" rel="noopener">
+        <svg class="site-footer__shop" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16l-1.2 10.2a2 2 0 0 1-2 1.8H7.2a2 2 0 0 1-2-1.8z"/><path d="M8.5 9V7a3.5 3.5 0 0 1 7 0v2"/></svg>
+        <span data-text="footerStoreLink">Visit store</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Sign-up modal -->
+  <div class="modal" id="signup-modal" hidden>
+    <div class="modal__backdrop" data-action="close-claim"></div>
+    <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="signup-title" aria-describedby="signup-intro">
+      <button class="icon-btn icon-btn--plain modal__close" type="button" data-action="close-claim" aria-label="Close">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <p class="modal__prize" id="claim-prize"></p>
+      <h2 class="modal__title" id="signup-title" data-text="signup.title">Claim your prize</h2>
+      <p class="modal__intro" id="signup-intro" data-text="signup.intro"></p>
+
+      <form class="form" id="signup-form" novalidate>
+        <div class="field">
+          <label class="field__label" for="f-email" data-text="signup.emailLabel">Email</label>
+          <input class="field__input" id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required data-placeholder="signup.emailPlaceholder">
+          <p class="field__error" id="f-email-error" hidden></p>
+        </div>
+        <div class="field">
+          <label class="field__label" for="f-phone" data-text="signup.phoneLabel">Mobile phone</label>
+          <input class="field__input" id="f-phone" name="phone" type="tel" autocomplete="tel-national" inputmode="tel" required data-placeholder="signup.phonePlaceholder">
+          <p class="field__error" id="f-phone-error" hidden></p>
+        </div>
+        <label class="consent">
+          <input class="consent__box" type="checkbox" name="consent" id="f-consent" required>
+          <span data-text="signup.consent"></span>
+        </label>
+        <p class="field__error" id="f-consent-error" hidden></p>
+        <p class="form__error" id="form-error" role="alert" hidden></p>
+        <button class="btn btn--yellow btn--lg btn--block" type="submit" data-text="signup.submit">Claim my prize</button>
+      </form>
+    </div>
+  </div>
+
+  <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
+</body>
+</html>
